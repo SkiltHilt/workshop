@@ -1,0 +1,19 @@
+[project]
+name = "guestbook"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "psycopg[binary]",
+    "pydantic-settings",
+    "prometheus-client",
+    "structlog",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff",
+]

@@ -1,0 +1,11 @@
+groups:
+  - name: guestbook-alerts
+    rules:
+      - alert: GuestbookHighRequestRate
+        expr: sum(rate(http_requests_total{path!="/metrics"}[1m])) > 2
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокая нагрузка на guestbook"
+          description: "Частота запросов превышает 2 запроса в секунду."
